@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap">
+  <nav class="topics" aria-label="Topics"><a href="/words/" aria-current="page">All</a>{{ range site.Taxonomies.topic.Alphabetical }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}</nav>
+  <ul class="card-grid cards-img">
+    {{ range .Pages.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ with .Params.image }}<img src="/img/{{ . }}.webp" alt="" loading="lazy" width="1024" height="1024">{{ end }}<h3>{{ .Title }}</h3><p>{{ .Params.summary }}</p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></a></li>
+    {{ end }}
+  </ul>
+</div></section>
+{{ end }}

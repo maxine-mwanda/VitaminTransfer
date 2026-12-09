@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+{{ $m := hugo.Data.impact }}
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Key metrics at a glance</h2><span class="muted">Last updated: {{ $m.updated }}</span></div>
+  {{ if $m.sample }}<p class="sample-note" role="note">Sample figures. These come from the design mock-up and must be replaced with real numbers before launch.</p>{{ end }}
+  <ul class="metrics">
+    {{ range $m.metrics }}
+    <li><span class="metric-icon">{{ partial "icon.html" .icon }}</span>
+      <b class="metric-num" data-count="{{ .value }}" data-decimals="{{ .decimals | default 0 }}" data-prefix="{{ .prefix }}" data-suffix="{{ .suffix }}">{{ .prefix }}{{ .value }}{{ .suffix }}</b>
+      <span>{{ .label }}</span></li>
+    {{ end }}
+  </ul>
+</div></section>
+<section class="section tint"><div class="wrap">
+  <h2>Our reach across Kenya</h2>
+  <div class="map-inline">{{ partial "kmap.html" . }}</div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Impact stories</h2><a href="/words/">All articles</a></div>
+  <ul class="card-grid cards-img">
+    {{ range first 3 (where site.RegularPages "Section" "words").ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ with .Params.image }}<img src="/img/{{ . }}.webp" alt="" loading="lazy" width="1024" height="1024">{{ end }}<h3>{{ .Title }}</h3><p>{{ .Params.summary }}</p></a></li>
+    {{ end }}
+  </ul>
+</div></section>
+<section class="section tint"><div class="wrap">
+  <h2>Growth over time</h2>
+  <p class="muted">Simple line and bar charts will appear here once a few quarters of data are in.</p>
+</div></section>
+{{ end }}

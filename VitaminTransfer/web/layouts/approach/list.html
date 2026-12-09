@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap">
+  <h2>Where our fruit comes from, and where it goes</h2>
+  <div class="map-layout">
+    {{ partial "kmap.html" . }}
+    <div class="chain">
+      <h3>The supply chain</h3>
+      <ol class="chain-steps">
+        <li>Farmer harvest</li><li>Aggregation</li><li>Transport</li><li>School</li>
+      </ol>
+      <p class="muted">Green counties supply the fruit. Gold counties receive it. Locations shown are illustrative until the client confirms them.</p>
+    </div>
+  </div>
+</div></section>
+<section class="section tint"><div class="wrap">
+  <h2>Our programmes</h2>
+  <ul class="card-grid cards-img">
+    {{ range .Pages.ByWeight }}
+    <li><a href="{{ .RelPermalink }}">{{ with .Params.image }}<img src="/img/{{ . }}.webp" alt="" loading="lazy" width="1024" height="1024">{{ end }}<h3>{{ .Title }}</h3><p>{{ .Description }}</p></a></li>
+    {{ end }}
+  </ul>
+</div></section>
+{{ end }}

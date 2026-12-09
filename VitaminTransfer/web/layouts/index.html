@@ -1,0 +1,55 @@
+{{ define "main" }}
+<section class="hero">
+  <img class="hero-img" src="/img/receiving-fruit.webp" alt="Children in a dry Kenyan village receiving fresh mangoes and bananas" width="1024" height="1024" fetchpriority="high">
+  <div class="hero-inner">
+    <h1>Fresh fruit for school children in Kenya's drylands</h1>
+    <p class="hero-sub">Delivering fresh fruit to school children in ASAL regions</p>
+    <ul class="hero-pillars"><li>Arid resilience</li><li>Empowering farmers</li><li>Livelihood grown</li></ul>
+    <div class="hero-cta"><a class="btn btn-donate btn-lg" href="/donate/">Donate</a><a class="btn btn-ghost btn-lg" href="/approach/">See how it works</a></div>
+  </div>
+</section>
+
+<section class="section spotlight" aria-roledescription="carousel" aria-label="Featured programmes">
+  <div class="wrap">
+    <div class="section-head"><h2>Featured programmes</h2>
+      <div class="carousel-ctl"><button type="button" class="icon-btn" data-carousel-toggle aria-label="Pause slideshow">{{ partial "icon.html" "pause" }}</button><div class="dots" data-carousel-dots></div></div>
+    </div>
+    <div class="carousel" data-carousel>
+      {{ range $i, $p := hugo.Data.programmes }}
+      <article class="slide{{ if eq $i 0 }} is-active{{ end }}" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len hugo.Data.programmes }}">
+        <img src="/img/{{ $p.image }}.webp" alt="" loading="lazy" width="1024" height="1024">
+        <div class="slide-text"><h3>{{ $p.title }}</h3><p>{{ $p.blurb }}</p><a class="btn btn-gold" href="{{ $p.url }}">Learn more</a></div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section teaser">
+  <div class="wrap">
+    <h2>Real stories. Real change.</h2>
+    <div class="story-row">
+      {{ range hugo.Data.stories }}
+      <figure class="story"><img src="/img/{{ .image }}.webp" alt="" loading="lazy" width="1024" height="1024"><figcaption>{{ .text }}</figcaption></figure>
+      {{ end }}
+    </div>
+    <p class="teaser-link">Real stories. Real change. <a href="/impact/">See the full picture on Our Impact &rarr;</a></p>
+  </div>
+</section>
+
+<section class="section partners-teaser">
+  <div class="wrap">
+    <h2>Our partners</h2>
+    {{ partial "partnergrid.html" . }}
+    <p><a class="btn btn-gold" href="/work-with-us/partners/">Become a Partner</a></p>
+  </div>
+</section>
+
+<section class="section nl-band">
+  <div class="wrap narrow">
+    <h2>Stay close to the harvest</h2>
+    <p>One email when there is something worth telling you.</p>
+    {{ partial "newsletter.html" (dict "id" "home" "heading" "Email address") }}
+  </div>
+</section>
+{{ end }}

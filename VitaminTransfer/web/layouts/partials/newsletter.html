@@ -1,0 +1,8 @@
+<form class="newsletter" data-form="newsletter" novalidate>
+  <label for="nl-email-{{ .id }}">{{ with .heading }}{{ . }}{{ else }}Get stories from the field{{ end }}</label>
+  <div class="nl-row">
+    <input id="nl-email-{{ .id }}" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+    <button class="btn btn-gold" type="submit">Subscribe</button>
+  </div>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>

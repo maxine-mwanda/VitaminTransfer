@@ -1,0 +1,6 @@
+.env
+data/
+web/public/
+web/resources/
+.hugo_build.lock
+/server

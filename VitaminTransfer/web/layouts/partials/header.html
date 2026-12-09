@@ -1,0 +1,23 @@
+<header class="site-header" id="top">
+  <a class="brand" href="/" aria-label="Vitamin Transfer home">{{ partial "logo.html" . }}</a>
+  <nav id="nav" class="nav" aria-label="Main">
+    <ul>
+      {{ $page := . }}
+      {{ range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+  <button class="icon-btn" id="search-open" type="button" aria-label="Search the site">{{ partial "icon.html" "search" }}</button>
+  <a class="btn btn-donate" href="/donate/">Donate</a>
+  <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">{{ partial "icon.html" "menu" }}</button>
+</header>
+<div class="search" id="search" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-row">
+      <input id="search-input" type="search" placeholder="Search pages and articles" autocomplete="off">
+      <button class="icon-btn" id="search-close" type="button" aria-label="Close search">{{ partial "icon.html" "close" }}</button>
+    </div>
+    <ul id="search-results"></ul>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" "" "image" "kitui-mother") }}
+<section class="section"><div class="wrap">
+  <ul class="card-grid cards-img">{{ range .Pages.ByDate.Reverse }}<li><a href="{{ .RelPermalink }}">{{ with .Params.image }}<img src="/img/{{ . }}.webp" alt="" loading="lazy" width="1024" height="1024">{{ end }}<h3>{{ .Title }}</h3><p>{{ .Params.summary }}</p></a></li>{{ end }}</ul>
+</div></section>
+{{ end }}

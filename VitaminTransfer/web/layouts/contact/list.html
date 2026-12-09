@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap contact">
+  <form class="contact-form" data-form="contact" novalidate>
+    <h2>Send us a message</h2>
+    <div class="two"><div class="field"><label for="c-first">First name</label><input id="c-first" name="first" required autocomplete="given-name"></div>
+    <div class="field"><label for="c-last">Last name</label><input id="c-last" name="last" autocomplete="family-name"></div></div>
+    <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" inputmode="tel" autocomplete="tel"></div>
+    <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject"></div>
+    <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+    <button class="btn btn-gold" type="submit">Send message</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+  <aside class="contact-info">
+    <h2>Contact information</h2>
+    <dl>
+      <div><dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd></div>
+      <div><dt>Phone</dt><dd>{{ site.Params.phone }}</dd></div>
+      <div><dt>Office</dt><dd>{{ site.Params.office }}</dd></div>
+      <div><dt>Hours</dt><dd>{{ site.Params.hours }}</dd></div>
+    </dl>
+    <p class="muted small">A Google Maps embed will go here once there is an office.</p>
+  </aside>
+</div></section>
+{{ end }}

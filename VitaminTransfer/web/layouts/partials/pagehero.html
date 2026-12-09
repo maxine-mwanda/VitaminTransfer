@@ -1,0 +1,7 @@
+<section class="page-hero">
+  {{ with .image }}<img src="/img/{{ . }}.webp" alt="" class="page-hero-img" width="1024" height="1024" fetchpriority="high">{{ end }}
+  <div class="page-hero-inner">
+    <h1>{{ .title }}</h1>
+    {{ with .description }}<p>{{ . }}</p>{{ end }}
+  </div>
+</section>

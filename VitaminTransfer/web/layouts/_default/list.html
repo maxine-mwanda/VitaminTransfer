@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap narrow prose">{{ .Content }}</div>
+  {{ if .Pages }}<div class="wrap"><ul class="card-grid">{{ range .Pages }}<li><a href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3><p>{{ .Description }}</p></a></li>{{ end }}</ul></div>{{ end }}
+</section>
+{{ end }}

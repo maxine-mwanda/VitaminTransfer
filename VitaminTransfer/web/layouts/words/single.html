@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" "" "image" .Params.image) }}
+<article class="section"><div class="wrap narrow prose article">
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ range .GetTerms "topic" }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+  {{ .Content }}
+</div></article>
+{{ end }}

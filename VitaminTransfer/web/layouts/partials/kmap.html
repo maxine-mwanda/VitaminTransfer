@@ -1,0 +1,47 @@
+{{- $geo := hugo.Data.kenya_counties -}}
+{{- $roles := dict -}}
+{{- range hugo.Data.counties }}{{ $roles = merge $roles (dict .name .) }}{{ end -}}
+{{- $by := dict -}}
+{{- range $geo.counties }}{{ $by = merge $by (dict .name .) }}{{ end -}}
+{{- $srcs := where hugo.Data.counties "role" "source" -}}
+{{- $dsts := where hugo.Data.counties "role" "destination" -}}
+<div class="kmap" data-kmap>
+  <svg viewBox="0 0 {{ $geo.width }} {{ $geo.height }}" role="img" aria-label="Map of Kenya showing counties that supply fruit and the counties where schools receive it">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#f26b1d"/></marker>
+    </defs>
+    <g class="kmap-counties">
+      {{ range $geo.counties }}
+      {{ $r := index $roles .name }}
+      <path d="{{ .d }}" class="county{{ with $r }} is-{{ .role }}{{ end }}"{{ with $r }} tabindex="0" data-name="{{ $r.name }}" data-role="{{ $r.role }}" data-note="{{ $r.note }}"{{ end }}><title>{{ .name }}</title></path>
+      {{ end }}
+    </g>
+    <g class="kmap-routes" fill="none">
+      {{ range $i, $s := $srcs }}
+        {{ range $k := seq 0 1 }}
+          {{ if gt (len $dsts) 0 }}
+          {{ $d := index $dsts (mod (add $i $k) (len $dsts)) }}
+          {{ $a := index $by $s.name }}{{ $b := index $by $d.name }}
+          {{ if and $a $b }}
+          {{ $mx := div (add $a.cx $b.cx) 2 }}{{ $my := sub (div (add $a.cy $b.cy) 2) 70 }}
+          <path class="route" d="M{{ $a.cx }} {{ $a.cy }} Q{{ $mx }} {{ $my }} {{ $b.cx }} {{ $b.cy }}" marker-end="url(#arrow)"/>
+          {{ end }}{{ end }}
+        {{ end }}
+      {{ end }}
+    </g>
+    <g class="kmap-pins">
+      {{ range hugo.Data.counties }}
+        {{ $c := index $by .name }}{{ if $c }}
+        <circle cx="{{ $c.cx }}" cy="{{ $c.cy }}" r="9" class="pin pin-{{ .role }}"/>
+        <text x="{{ $c.cx }}" y="{{ add $c.cy 26 }}" text-anchor="middle" class="pin-label">{{ .name }}</text>
+        {{ end }}
+      {{ end }}
+    </g>
+  </svg>
+  <div class="kmap-card" data-kmap-card aria-live="polite"><strong>Select a county</strong><span>Tap or hover a coloured county to see its role.</span></div>
+  <ul class="kmap-legend">
+    <li><i class="dot dot-source"></i>Farmer source counties</li>
+    <li><i class="dot dot-route"></i>Fruit routes</li>
+    <li><i class="dot dot-dest"></i>School destination counties</li>
+  </ul>
+</div>

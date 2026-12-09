@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap">
+  <h2>Our partners</h2>{{ partial "partnergrid.html" . }}
+  <div class="actions">
+    <a class="btn btn-gold" href="/contact/">Get involved</a>
+    {{ with site.Params.proposalPdf }}<a class="btn btn-ghost-dark" href="{{ . }}" download>Download partnership proposal (PDF)</a>{{ else }}<span class="btn btn-disabled" aria-disabled="true">Partnership proposal (PDF) coming soon</span>{{ end }}
+    <a class="btn btn-ghost-dark" href="/work-with-us/careers/">Careers</a>
+  </div>
+</div></section>
+{{ end }}

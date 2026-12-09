@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap narrow prose">
+  {{ .Content }}
+  {{ with .Params.gallery }}<div class="gallery">{{ range . }}<img src="/img/{{ . }}.webp" alt="" loading="lazy" width="1024" height="1024">{{ end }}</div>{{ end }}
+</div></section>
+{{ end }}

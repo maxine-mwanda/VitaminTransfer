@@ -1,0 +1,25 @@
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="brand" href="/" aria-label="Vitamin Transfer home">{{ partial "logo-full.html" . }}</a>
+      <p class="footer-blurb">{{ site.Params.description }}</p>
+      <ul class="social">
+        {{ range $k, $v := site.Params.social }}<li><a href="{{ $v }}" aria-label="{{ $k | humanize }}" rel="noopener" target="_blank">{{ partial "icon.html" $k }}</a></li>{{ end }}
+      </ul>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+        <li><a href="/contact/">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div>
+      {{ partial "newsletter.html" (dict "id" "footer" "heading" "Newsletter") }}
+      <a class="btn btn-donate footer-donate" href="/donate/">Donate</a>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; {{ now.Year }} Vitamin Transfer. All rights reserved.</span>
+    <a href="/privacy/">Privacy policy</a>
+  </div>
+</footer>

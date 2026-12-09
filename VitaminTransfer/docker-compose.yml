@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      STATIC_DIR: /web/public
+      DATA_DIR: /data
+    ports:
+      - "8080:8080"
+    volumes:
+      - donations:/data
+    restart: unless-stopped
+volumes:
+  donations:

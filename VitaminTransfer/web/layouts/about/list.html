@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+<section class="section"><div class="wrap two-col">
+  <div><h2>Our story</h2></div>
+  <div class="prose">{{ with site.GetPage "/about/story" }}{{ .Content }}{{ end }}</div>
+</div></section>
+<section class="section tint"><div class="wrap">
+  <h2>Mission, vision and core values</h2>
+  <div class="mvv">
+    <div><h3>Our mission</h3><p>Placeholder: the client will supply the mission statement.</p></div>
+    <div><h3>Our vision</h3><p>Placeholder: the client will supply the vision statement.</p></div>
+    <div><h3>Our core values</h3><p>Placeholder: the client will supply the core values.</p></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>Our journey</h2>
+  <p class="muted">A visual timeline will go here: founding date, first delivery, first county reached. Content to come from the client.</p>
+  <ol class="timeline">
+    <li><strong>Founded</strong><span>Date to be confirmed</span></li>
+    <li><strong>First delivery</strong><span>Date to be confirmed</span></li>
+    <li><strong>First county reached</strong><span>Date to be confirmed</span></li>
+  </ol>
+</div></section>
+<section class="section tint"><div class="wrap">
+  <h2>Meet the team</h2>
+  <ul class="team">
+    {{ range hugo.Data.team }}
+    <li>{{ if .photo }}<img src="{{ .photo }}" alt="{{ .name }}" loading="lazy">{{ else }}<span class="avatar" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}<h3>{{ .name }}</h3><strong>{{ .role }}</strong><p>{{ .bio }}</p></li>
+    {{ end }}
+  </ul>
+</div></section>
+{{ end }}

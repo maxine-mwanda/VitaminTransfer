@@ -1,0 +1,5 @@
+<ul class="partner-grid">
+  {{ range hugo.Data.partners }}
+  <li>{{ if .logo }}<img src="{{ .logo }}" alt="{{ .name }}" loading="lazy">{{ else }}<span>{{ .name }}</span><small>{{ .type }}</small>{{ end }}</li>
+  {{ end }}
+</ul>

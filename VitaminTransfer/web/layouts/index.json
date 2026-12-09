@@ -1,0 +1,6 @@
+{{- $p := slice -}}
+{{- range where site.RegularPages "Section" "ne" "" -}}
+{{- $p = $p | append (dict "title" .Title "url" .RelPermalink "text" (.Description | default (.Summary | plainify | truncate 140))) -}}
+{{- end -}}
+{{- range site.Sections -}}{{- $p = $p | append (dict "title" .Title "url" .RelPermalink "text" .Description) -}}{{- end -}}
+{{- $p | jsonify -}}

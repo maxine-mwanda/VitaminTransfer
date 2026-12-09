@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ partial "pagehero.html" (dict "title" .Title "description" .Description "image" .Params.image) }}
+{{ if eq .File.ContentBaseName "county-profiles" }}
+<section class="section"><div class="wrap">
+  <ul class="card-grid cards-img">
+    {{ range where hugo.Data.counties "role" "destination" }}
+    <li class="county-card">{{ with .image }}<img src="/img/{{ . }}.webp" alt="" loading="lazy" width="1024" height="1024">{{ end }}<h3>{{ .name }}</h3><p>{{ .note }}</p>
+      <dl><div><dt>Schools</dt><dd>{{ .schools }}</dd></div><div><dt>Children</dt><dd>{{ .children }}</dd></div></dl></li>
+    {{ end }}
+  </ul>
+</div></section>
+{{ else }}
+<section class="section"><div class="wrap narrow prose">
+  {{ .Content }}
+  {{ with .Params.gallery }}<div class="gallery">{{ range . }}<img src="/img/{{ . }}.webp" alt="" loading="lazy" width="1024" height="1024">{{ end }}</div>{{ end }}
+  {{ if eq .File.ContentBaseName "farmer-partnerships" }}<div class="map-inline">{{ partial "kmap.html" . }}</div>{{ end }}
+</div></section>
+{{ end }}
+{{ end }}
